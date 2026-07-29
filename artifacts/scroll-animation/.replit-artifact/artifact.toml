@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Scroll Animation"
+version = "1.0.0"
+id = "artifacts/scroll-animation"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21160
+
+[services.development]
+run = "pnpm --filter @workspace/scroll-animation run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/scroll-animation", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/scroll-animation/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21160"
+BASE_PATH = "/"
