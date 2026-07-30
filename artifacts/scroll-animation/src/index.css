@@ -8,7 +8,7 @@ html { scroll-behavior: smooth; }
 
 body {
   font-family: 'Outfit', sans-serif;
-  background: #120800;
+  background: #0A0400;
   color: #fff;
   overflow-x: hidden;
 }
@@ -21,56 +21,51 @@ body {
 .marquee-track {
   display: inline-block;
   white-space: nowrap;
-  animation: marquee 28s linear infinite;
+  animation: marquee 32s linear infinite;
 }
 
-/* ── Floats ──────────────────────────────────────── */
-@keyframes float-a {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50%       { transform: translateY(-14px) rotate(1deg); }
+/* ── Float ───────────────────────────────────────── */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-16px); }
 }
-@keyframes float-b {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50%       { transform: translateY(-22px) rotate(-1.5deg); }
-}
-.float-a { animation: float-a 7s ease-in-out infinite; }
-.float-b { animation: float-b 5.5s ease-in-out infinite; }
+.float-gentle { animation: float-gentle 8s ease-in-out infinite; }
 
-/* ── Pulse glow ──────────────────────────────────── */
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.45; transform: scale(1); }
-  50%       { opacity: 0.75; transform: scale(1.1); }
+/* ── Glow pulse ──────────────────────────────────── */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%       { opacity: 0.75; transform: scale(1.12); }
 }
-.pulse-glow { animation: pulse-glow 5s ease-in-out infinite; }
+.glow-pulse { animation: glow-pulse 6s ease-in-out infinite; }
 
 /* ── Scroll-reveal ───────────────────────────────── */
 @keyframes revealUp {
-  from { opacity: 0; transform: translateY(36px); }
+  from { opacity: 0; transform: translateY(44px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 .reveal { opacity: 0; }
-.reveal.visible {
-  animation: revealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.reveal.d1 { animation-delay: 0.08s; }
-.reveal.d2 { animation-delay: 0.18s; }
-.reveal.d3 { animation-delay: 0.28s; }
+.reveal.visible { animation: revealUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.reveal.d1 { animation-delay: 0.05s; }
+.reveal.d2 { animation-delay: 0.15s; }
+.reveal.d3 { animation-delay: 0.26s; }
 .reveal.d4 { animation-delay: 0.38s; }
 
-/* ── Hero phase transition ───────────────────────── */
-@keyframes phaseIn {
-  from { opacity: 0; transform: translateY(22px) scale(0.97); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+/* ── Hero phase animation ────────────────────────── */
+@keyframes phaseReveal {
+  from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
 }
-.phase-enter { animation: phaseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.phase-reveal { animation: phaseReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
-/* ── Shimmer on glass cards ──────────────────────── */
-@keyframes shimmer {
-  0%   { background-position: -200% center; }
-  100% { background-position: 200% center; }
+/* ── Scroll indicator bounce ─────────────────────── */
+@keyframes nudge-down {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50%       { transform: translateY(5px); opacity: 1; }
 }
 
-/* ── Spin (loading) ──────────────────────────────── */
-@keyframes spin {
-  to { transform: rotate(360deg); }
+/* ── Editorial letter-spacing ────────────────────── */
+.editorial {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
 }
