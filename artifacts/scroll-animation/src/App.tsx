@@ -128,7 +128,7 @@ function ScrollAnimation() {
   }, [loaded]);
 
   return (
-    <div style={{ height: `${TOTAL_FRAMES * 4}px`, position: 'relative' }}>
+    <div style={{ height: `${TOTAL_FRAMES * 25}px`, position: 'relative' }}>
       {/* Fixed canvas fills viewport */}
       <canvas
         ref={canvasRef}
