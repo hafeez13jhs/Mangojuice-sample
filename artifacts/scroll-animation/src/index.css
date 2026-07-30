@@ -4,17 +4,16 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   font-family: 'Outfit', sans-serif;
-  background: #FFF8EE;
-  color: #3D1A00;
+  background: #120800;
+  color: #fff;
   overflow-x: hidden;
 }
 
+/* ── Marquee ─────────────────────────────────────── */
 @keyframes marquee {
   0%   { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -22,31 +21,56 @@ body {
 .marquee-track {
   display: inline-block;
   white-space: nowrap;
-  animation: marquee 22s linear infinite;
+  animation: marquee 28s linear infinite;
 }
 
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-12px); }
+/* ── Floats ──────────────────────────────────────── */
+@keyframes float-a {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-14px) rotate(1deg); }
 }
-@keyframes float-fast {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-20px); }
+@keyframes float-b {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-22px) rotate(-1.5deg); }
 }
-.float-slow { animation: float-slow 6s ease-in-out infinite; }
-.float-fast { animation: float-fast 4.5s ease-in-out infinite; }
+.float-a { animation: float-a 7s ease-in-out infinite; }
+.float-b { animation: float-b 5.5s ease-in-out infinite; }
 
+/* ── Pulse glow ──────────────────────────────────── */
 @keyframes pulse-glow {
-  0%, 100% { opacity: 0.5; transform: scale(1); }
-  50%       { opacity: 0.8; transform: scale(1.08); }
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50%       { opacity: 0.75; transform: scale(1.1); }
 }
-.pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+.pulse-glow { animation: pulse-glow 5s ease-in-out infinite; }
 
-@keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(40px); }
+/* ── Scroll-reveal ───────────────────────────────── */
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(36px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.fade-up { animation: fadeSlideUp 0.8s ease forwards; }
-.fade-up-d1 { animation-delay: 0.1s; opacity: 0; }
-.fade-up-d2 { animation-delay: 0.25s; opacity: 0; }
-.fade-up-d3 { animation-delay: 0.4s; opacity: 0; }
+.reveal { opacity: 0; }
+.reveal.visible {
+  animation: revealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.reveal.d1 { animation-delay: 0.08s; }
+.reveal.d2 { animation-delay: 0.18s; }
+.reveal.d3 { animation-delay: 0.28s; }
+.reveal.d4 { animation-delay: 0.38s; }
+
+/* ── Hero phase transition ───────────────────────── */
+@keyframes phaseIn {
+  from { opacity: 0; transform: translateY(22px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.phase-enter { animation: phaseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+/* ── Shimmer on glass cards ──────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ── Spin (loading) ──────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
