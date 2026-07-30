@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juvee - Tropical Crush Energy Drink</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Fredoka (rounded titles) & Outfit (clean modern body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- GSAP for Smooth Scroll & Entrance Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --brand-orange: #FF5E13;
+      --brand-yellow-light: #FFFCE4;
+      --brand-yellow-mid: #FFF5B8;
+      --brand-yellow-vibrant: #FFE954;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: linear-gradient(180deg, var(--brand-yellow-light) 0%, var(--brand-yellow-mid) 40%, var(--brand-yellow-vibrant) 100%);
+      color: var(--brand-orange);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Marquee/Ticker Animation */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: inline-block;
+      animation: marquee 25s linear infinite;
+    }
+
+    /* CSS simulated 3D Can Styling */
+    .can-shadow {
+      filter: drop-shadow(0 25px 35px rgba(224, 79, 0, 0.25));
+    }
+
+    /* Bubble Floating Keyframes */
+    @keyframes bobble-slow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(2deg); }
+    }
+    @keyframes bobble-fast {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-25px) rotate(-3deg); }
+    }
+    .float-slow {
+      animation: bobble-slow 6s ease-in-out infinite;
+    }
+    .float-fast {
+      animation: bobble-fast 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen">
+
+  <!-- TOP TICKER BANNER -->
+  <div class="bg-[#FF5E13] text-white py-2 overflow-hidden whitespace-nowrap text-xs font-bold tracking-widest uppercase border-b border-orange-700">
+    <div class="animate-marquee whitespace-nowrap">
+      FREE SHIPPING ON ALL ORDERS ★ FREE SHIPPING ON ALL ORDERS ★ FREE SHIPPING ON ALL ORDERS ★ FREE SHIPPING ON ALL ORDERS ★ FREE SHIPPING ON ALL ORDERS ★ FREE SHIPPING ON ALL ORDERS ★ FREE SHIPPING ON ALL ORDERS ★ FREE SHIPPING ON ALL ORDERS ★&nbsp;
+    </div>
+    <div class="animate-marquee whitespace-nowrap">
+      FREE SHIPPING ON ALL ORDERS ★ FREE SHIPPING ON ALL ORDERS ★ FREE SHIPPING ON ALL ORDERS ★ FREE SHIPPING ON ALL ORDERS ★ FREE SHIPPING ON ALL ORDERS ★ FREE SHIPPING ON ALL ORDERS ★ FREE SHIPPING ON ALL ORDERS ★ FREE SHIPPING ON ALL ORDERS ★&nbsp;
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="flex items-center justify-between px-6 py-4 md:px-12">
+    <div class="flex items-center space-x-6">
+      <!-- Logo -->
+      <span class="text-3xl font-bold tracking-tight text-[#FF5E13] brand-font cursor-pointer hover:scale-105 transition-transform">
+        juvee
+      </span>
+      <!-- Shop pill button -->
+      <button class="border-2 border-[#FF5E13] text-[#FF5E13] px-5 py-1 rounded-full text-xs font-bold uppercase hover:bg-[#FF5E13] hover:text-white transition-all tracking-wider">
+        SHOP
+      </button>
+    </div>
+
+    <!-- Navigation links -->
+    <div class="hidden md:flex items-center space-x-8 text-xs font-bold uppercase tracking-wider text-[#FF5E13]">
+      <a href="#" class="hover:opacity-75 transition-opacity">ACCOUNT</a>
+      <a href="#" class="hover:opacity-75 transition-opacity">OUR STORY</a>
+      <a href="#" class="hover:opacity-75 transition-opacity">LOCATIONS</a>
+      <!-- Icons -->
+      <a href="#" class="hover:scale-110 transition-transform">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+      </a>
+      <a href="#" class="relative hover:scale-110 transition-transform">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
+        <span class="absolute -top-2 -right-2 bg-[#FF5E13] text-white text-[9px] w-4.5 h-4.5 flex items-center justify-center rounded-full font-bold">1</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- SECTION 1: HERO / PRODUCT DETAILS -->
+  <main class="grid max-w-7xl mx-auto px-6 py-12 md:px-12 md:grid-cols-12 gap-8 items-center min-h-[80vh]">
+    
+    <!-- Left column: Product Configuration -->
+    <section class="md:col-span-5 flex flex-col space-y-6">
+      <div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#FF5E13] leading-none">
+          TROPICAL CRUSH
+        </h1>
+        <span class="text-sm font-bold uppercase tracking-widest block mt-2 opacity-90">12 Pack</span>
+      </div>
+
+      <p class="text-sm font-medium leading-relaxed max-w-md text-orange-950">
+        A refreshing passionfruit, orange, guava, and pear combo that boosts your energy, mood, focus, and well-being.
+      </p>
+
+      <!-- Flavor Selectors grid -->
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider block mb-3">Flavor: Tropical Crush</span>
+        <div class="flex flex-wrap gap-2">
+          <!-- Active Flavor -->
+          <div class="w-10 h-10 rounded-lg p-0.5 bg-white border-2 border-[#FF5E13] cursor-pointer hover:scale-105 transition-transform shadow-sm">
+            <div class="w-full h-full bg-[#FFE359] rounded-md flex items-center justify-center text-[10px] font-black text-white">TC</div>
+          </div>
+          <!-- Other Mock Flavors -->
+          <div class="w-10 h-10 rounded-lg p-0.5 bg-white/50 border border-orange-200 cursor-pointer hover:border-orange-500 hover:scale-105 transition-transform">
+            <div class="w-full h-full bg-blue-400 rounded-md flex items-center justify-center text-[10px] font-black text-white">BB</div>
+          </div>
+          <div class="w-10 h-10 rounded-lg p-0.5 bg-white/50 border border-orange-200 cursor-pointer hover:border-orange-500 hover:scale-105 transition-transform">
+            <div class="w-full h-full bg-red-400 rounded-md flex items-center justify-center text-[10px] font-black text-white">WC</div>
+          </div>
+          <div class="w-10 h-10 rounded-lg p-0.5 bg-white/50 border border-orange-200 cursor-pointer hover:border-orange-500 hover:scale-105 transition-transform">
+            <div class="w-full h-full bg-green-400 rounded-md flex items-center justify-center text-[10px] font-black text-white">KM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Purchase Options -->
+      <div class="space-y-3">
+        <label class="flex items-center space-x-3 cursor-pointer">
+          <input type="radio" name="purchase_type" checked class="w-4 h-4 text-[#FF5E13] border-gray-300 focus:ring-[#FF5E13]">
+          <span class="text-sm font-bold">One-time Purchase</span>
+        </label>
+        <label class="flex items-center space-x-3 cursor-pointer">
+          <input type="radio" name="purchase_type" class="w-4 h-4 text-[#FF5E13] border-gray-300 focus:ring-[#FF5E13]">
+          <span class="text-sm font-bold flex items-center gap-1.5">
+            Subscribe & Save 10% 
+            <span class="text-[10px] bg-[#FF5E13] text-white px-2 py-0.5 rounded-full font-black uppercase tracking-wider">Save</span>
+          </span>
+        </label>
+      </div>
+
+      <!-- Counter and Add to Cart Button -->
+      <div class="flex items-center space-x-3 max-w-sm">
+        <div class="flex items-center border-2 border-[#FF5E13] rounded-full overflow-hidden bg-white/80">
+          <button id="btn-minus" class="px-4 py-2.5 font-bold hover:bg-orange-100 transition-colors">-</button>
+          <span id="qty-val" class="px-3 py-2.5 font-bold w-8 text-center text-sm">1</span>
+          <button id="btn-plus" class="px-4 py-2.5 font-bold hover:bg-orange-100 transition-colors">+</button>
+        </div>
+        <button class="flex-1 bg-[#FF5E13] text-white font-bold text-xs uppercase tracking-widest py-4 px-6 rounded-full shadow-lg hover:bg-orange-600 transition-colors transform active:scale-95 duration-200">
+          ADD TO CART | $29.99
+        </button>
+      </div>
+
+      <span class="text-[10px] font-bold text-orange-900/60">
+        Pay over time for orders over $35.00 with <span class="text-indigo-600 font-extrabold">shopPay</span>. Learn more
+      </span>
+    </section>
+
+    <!-- Center Column: 3D Product Can & Glowing Backdrop -->
+    <section class="md:col-span-4 flex items-center justify-center relative py-12">
+      <!-- Glow effect backdrop -->
+      <div class="absolute w-72 h-72 md:w-80 md:h-80 rounded-full bg-gradient-to-tr from-orange-400 to-amber-300 filter blur-2xl opacity-40 animate-pulse"></div>
+      
+      <!-- CSS Simulated Can -->
+      <div id="hero-can" class="can-wrapper can-shadow relative w-56 h-[440px] transition-all duration-700 ease-out z-10 hover:scale-105 cursor-grab active:cursor-grabbing">
+        <!-- Top metal rim -->
+        <div class="absolute -top-2 left-[5%] right-[5%] h-5 bg-gradient-to-r from-gray-400 via-gray-100 to-gray-500 rounded-t-full border-b border-gray-600 shadow-md"></div>
+        <!-- Can body -->
+        <div class="can-body w-full h-full rounded-[22px] bg-gradient-to-r from-[#FFD519] via-[#FFE359] to-[#FFD519] relative overflow-hidden shadow-inner border-x border-yellow-600">
+          <!-- Lighting overlay reflection -->
+          <div class="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-white/35 to-transparent pointer-events-none"></div>
+          <div class="absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-black/15 to-transparent pointer-events-none"></div>
+
+          <!-- Product labels -->
+          <div class="text-[10px] text-[#FF5E13] text-center font-black tracking-widest mt-10 uppercase opacity-90">Rejuvenating Energy</div>
+          <div class="text-white text-center font-extrabold text-7xl tracking-tighter mt-16 select-none brand-font" style="transform: scaleY(1.15);">
+            juvee
+          </div>
+          <!-- Flavor banner -->
+          <div class="absolute bottom-20 left-0 right-0 text-center">
+            <span class="bg-[#FF5E13] text-white text-[11px] font-black tracking-widest px-4 py-1.5 rounded-full uppercase">Tropical Crush</span>
+          </div>
+          <!-- Low specs bottom metrics -->
+          <div class="absolute bottom-6 left-0 right-0 flex justify-around px-6 text-[8px] text-[#FF5E13] font-black uppercase tracking-widest">
+            <span>5 Calories</span>
+            <span>Zero Sugar</span>
+            <span>Caffeine</span>
+          </div>
+        </div>
+        <!-- Bottom metal rim -->
+        <div class="absolute -bottom-2 left-[7%] right-[7%] h-4 bg-gradient-to-r from-gray-400 via-gray-300 to-gray-500 rounded-b-full"></div>
+      </div>
+    </section>
+
+    <!-- Right Column: Brief Specifications list -->
+    <section class="md:col-span-3 flex flex-col justify-center space-y-8 text-right font-bold text-sm tracking-wide">
+      <div class="border-r-4 border-[#FF5E13] pr-4">
+        <span class="text-2xl font-black block text-[#FF5E13]">0 Sugar</span>
+        <span class="text-xs text-orange-950 opacity-80 font-bold uppercase">Zero Guilt</span>
+      </div>
+      <div class="border-r-4 border-[#FF5E13] pr-4">
+        <span class="text-2xl font-black block text-[#FF5E13]">5 Calories</span>
+        <span class="text-xs text-orange-950 opacity-80 font-bold uppercase">Low Carb</span>
+      </div>
+      <div class="border-r-4 border-[#FF5E13] pr-4">
+        <span class="text-2xl font-black block text-[#FF5E13]">127.5 mg</span>
+        <span class="text-xs text-orange-950 opacity-80 font-bold uppercase">Natural Caffeine</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 2: PARADISE CANNED (SCROLL DRIVEN) -->
+  <section id="section-paradise" class="relative py-28 overflow-hidden flex flex-col items-center justify-center text-center">
+    <!-- Overlay dynamic yellow glow -->
+    <div class="absolute w-[500px] h-[500px] rounded-full bg-yellow-300/30 filter blur-3xl -z-10"></div>
+    
+    <div class="max-w-2xl px-6 mb-16">
+      <h2 class="text-4xl md:text-5xl font-black text-[#FF5E13]">Paradise canned.</h2>
+      <p class="mt-4 text-sm font-medium text-orange-950 leading-relaxed">
+        Passionfruit, orange, guava, and pear in one beachy blend. Crack one open and enjoy a vacation for the senses.
+      </p>
+    </div>
+
+    <!-- Tilted & Floating interactive scroll elements -->
+    <div class="relative w-full max-w-4xl h-[450px] flex items-center justify-center">
+      
+      <!-- Interactive CSS Can (Faceted on scroll) -->
+      <div id="flying-can" class="can-wrapper can-shadow absolute w-48 h-[380px] z-20">
+        <div class="absolute -top-1.5 left-[5%] right-[5%] h-4.5 bg-gradient-to-r from-gray-400 via-gray-100 to-gray-500 rounded-t-full border-b border-gray-600"></div>
+        <div class="can-body w-full h-full rounded-[20px] bg-gradient-to-r from-[#FFD519] via-[#FFE359] to-[#FFD519] relative overflow-hidden border-x border-yellow-600">
+          <div class="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-white/35 to-transparent pointer-events-none"></div>
+          <div class="text-[9px] text-[#FF5E13] text-center font-black tracking-widest mt-8 uppercase">Rejuvenating Energy</div>
+          <div class="text-white text-center font-extrabold text-6xl tracking-tighter mt-12 brand-font" style="transform: scaleY(1.15);">
+            juvee
+          </div>
+          <div class="absolute bottom-16 left-0 right-0 text-center">
+            <span class="bg-[#FF5E13] text-white text-[9px] font-black tracking-widest px-3 py-1 rounded-full uppercase">Tropical Crush</span>
+          </div>
+        </div>
+        <div class="absolute -bottom-1.5 left-[7%] right-[7%] h-3.5 bg-gradient-to-r from-gray-400 via-gray-300 to-gray-500 rounded-b-full"></div>
+      </div>
+
+      <!-- Surrounding fruits groups (CSS/SVG) -->
+      <!-- Left side: Guava/Passionfruit -->
+      <div id="fruit-left" class="absolute left-10 md:left-24 bottom-10 z-10 w-24 h-24 hover:scale-110 transition-transform cursor-pointer">
+        <!-- SVG representation of half Passionfruit -->
+        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-lg">
+          <circle cx="50" cy="50" r="45" fill="#C13584"/>
+          <circle cx="50" cy="50" r="38" fill="#F4B400"/>
+          <circle cx="50" cy="50" r="30" fill="#FFE082"/>
+          <!-- Seeds -->
+          <circle cx="38" cy="45" r="4" fill="#3E2723"/>
+          <circle cx="50" cy="35" r="4" fill="#3E2723"/>
+          <circle cx="62" cy="45" r="4" fill="#3E2723"/>
+          <circle cx="45" cy="60" r="4" fill="#3E2723"/>
+          <circle cx="58" cy="58" r="4" fill="#3E2723"/>
+        </svg>
+      </div>
+
+      <!-- Right side: Citrus slice & pear -->
+      <div id="fruit-right" class="absolute right-10 md:right-24 top-10 z-10 w-28 h-28 hover:scale-110 transition-transform cursor-pointer">
+        <!-- SVG representation of vibrant Orange segment -->
+        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-lg">
+          <circle cx="50" cy="50" r="45" fill="#FF5E13"/>
+          <circle cx="50" cy="50" r="40" fill="#FFF"/>
+          <!-- Orange Slices structure -->
+          <path d="M50 50 L 50 10 A 40 40 0 0 1 85 30 Z" fill="#FFA726"/>
+          <path d="M50 50 L 85 30 A 40 40 0 0 1 85 70 Z" fill="#FB8C00"/>
+          <path d="M50 50 L 85 70 A 40 40 0 0 1 50 90 Z" fill="#FFA726"/>
+          <path d="M50 50 L 50 90 A 40 40 0 0 1 15 70 Z" fill="#FB8C00"/>
+          <path d="M50 50 L 15 70 A 40 40 0 0 1 15 30 Z" fill="#FFA726"/>
+          <path d="M50 50 L 15 30 A 40 40 0 0 1 50 10 Z" fill="#FB8C00"/>
+          <circle cx="50" cy="50" r="6" fill="#FFF"/>
+        </svg>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 3: THE GANG'S ALL HERE (BENEFITS GRID) -->
+  <section class="max-w-7xl mx-auto px-6 py-24 md:px-12 text-center">
+    <div class="mb-16">
+      <h2 class="text-4xl font-black text-[#FF5E13]">The gang's all here.</h2>
+      <p class="mt-2 text-xs font-bold uppercase tracking-widest text-orange-900/60">
+        Meet the four benefits behind every rejuvenating sip.
+      </p>
+    </div>
+
+    <!-- Staggered grid lists -->
+    <div id="benefits-grid" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      
+      <!-- Energy column -->
+      <div class="flex flex-col items-center p-6 rounded-3xl bg-white/30 border border-orange-200/50 hover:bg-white/50 hover:scale-105 transition-all duration-300">
+        <!-- Disco ball SVG -->
+        <div class="w-24 h-24 mb-6 text-yellow-500 filter drop-shadow-md">
+          <svg viewBox="0 0 100 100" class="w-full h-full" fill="currentColor">
+            <circle cx="50" cy="50" r="40" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
+            <!-- Grid design representing disco reflections -->
+            <path d="M20 50 H80 M50 20 V80 M30 30 Q50 40 70 30 M30 70 Q50 60 70 70 M25 40 Q50 50 75 40 M25 60 Q50 50 75 60" fill="none" stroke="#475569" stroke-width="2"/>
+            <polygon points="50,5 50,10" stroke="#475569" stroke-width="3"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-black uppercase tracking-wider text-[#FF5E13]">ENERGY</h3>
+        <p class="text-xs font-semibold text-orange-950/80 mt-2">from B Vitamins, Taurine & Caffeine</p>
+      </div>
+
+      <!-- Mood column -->
+      <div class="flex flex-col items-center p-6 rounded-3xl bg-white/30 border border-orange-200/50 hover:bg-white/50 hover:scale-105 transition-all duration-300">
+        <!-- Lava Lamp SVG -->
+        <div class="w-24 h-24 mb-6 text-orange-500 filter drop-shadow-md">
+          <svg viewBox="0 0 100 100" class="w-full h-full" fill="currentColor">
+            <path d="M40 85 L45 35 Q50 30 55 35 L60 85 Z" fill="#94A3B8" stroke="#475569" stroke-width="2"/>
+            <!-- Floating fluid blobs -->
+            <circle cx="50" cy="48" r="8" fill="#FF5E13"/>
+            <circle cx="48" cy="68" r="10" fill="#FF5E13"/>
+            <circle cx="53" cy="78" r="6" fill="#FF5E13"/>
+            <!-- Base details -->
+            <rect x="35" y="85" width="30" height="10" rx="3" fill="#475569"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-black uppercase tracking-wider text-[#FF5E13]">MOOD</h3>
+        <p class="text-xs font-semibold text-orange-950/80 mt-2">from L-Theanine</p>
+      </div>
+
+      <!-- Focus column -->
+      <div class="flex flex-col items-center p-6 rounded-3xl bg-white/30 border border-orange-200/50 hover:bg-white/50 hover:scale-105 transition-all duration-300">
+        <!-- Archery target SVG -->
+        <div class="w-24 h-24 mb-6 text-red-500 filter drop-shadow-md">
+          <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="50" cy="50" r="40" fill="#F1F5F9" stroke="#475569" stroke-width="3"/>
+            <circle cx="50" cy="50" r="28" fill="#FF8A65" stroke="#475569"/>
+            <circle cx="50" cy="50" r="14" fill="#FF5E13" stroke="#475569"/>
+            <!-- Tiny Arrow hitting target -->
+            <line x1="75" y1="25" x2="52" y2="48" stroke="#374151" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="48,52 56,44 54,54" fill="#374151" stroke="none"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-black uppercase tracking-wider text-[#FF5E13]">FOCUS</h3>
+        <p class="text-xs font-semibold text-orange-950/80 mt-2">from Panax Ginseng</p>
+      </div>
+
+      <!-- Immunity column -->
+      <div class="flex flex-col items-center p-6 rounded-3xl bg-white/30 border border-orange-200/50 hover:bg-white/50 hover:scale-105 transition-all duration-300">
+        <!-- Shield/Defense drop SVG -->
+        <div class="w-24 h-24 mb-6 text-green-500 filter drop-shadow-md">
+          <svg viewBox="0 0 100 100" class="w-full h-full" fill="currentColor">
+            <path d="M50 15 C50 15 20 28 20 50 C20 72 50 88 50 88 C50 88 80 72 80 50 C80 28 50 15 50 15 Z" fill="#FFE082" stroke="#FFB300" stroke-width="3"/>
+            <path d="M50 30 V72 M31 51 H69" stroke="#FFB300" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-black uppercase tracking-wider text-[#FF5E13]">IMMUNITY</h3>
+        <p class="text-xs font-semibold text-orange-950/80 mt-2">from Vitamin C</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 4: DELICIOUS. REFRESHING. ZERO TRADE-OFFS. -->
+  <section class="relative max-w-7xl mx-auto px-6 py-28 md:px-12 text-center flex flex-col items-center">
+    
+    <!-- Float elements positioned organically around layout -->
+    <!-- 5 Calories bubble -->
+    <div class="float-slow absolute left-10 md:left-28 top-20 bg-amber-200 text-[#FF5E13] font-black text-xs p-6 rounded-full flex flex-col items-center justify-center w-24 h-24 shadow-md border border-orange-300/30">
+      <span class="text-2xl leading-none">5</span>
+      <span class="text-[9px] uppercase tracking-wider">CALORIES</span>
+    </div>
+
+    <!-- 128mg Caffeine bubble -->
+    <div class="float-fast absolute left-14 md:left-44 bottom-16 bg-[#FFFCE4] text-[#FF5E13] font-black text-xs p-6 rounded-full flex flex-col items-center justify-center w-28 h-28 shadow-lg border-2 border-[#FF5E13]/30">
+      <span class="text-xl leading-none">128 <span class="text-xs">MG</span></span>
+      <span class="text-[8px] uppercase tracking-wider mt-1">NATURAL CAFFEINE</span>
+    </div>
+
+    <!-- 0 Sugar bubble -->
+    <div class="float-slow absolute right-10 md:right-32 top-32 bg-[#FF5E13] text-white font-black text-xs p-6 rounded-full flex flex-col items-center justify-center w-24 h-24 shadow-lg">
+      <span class="text-2xl leading-none">0</span>
+      <span class="text-[9px] uppercase tracking-wider">SUGAR</span>
+    </div>
+
+    <div class="max-w-3xl z-10 space-y-8 mt-12 mb-12">
+      <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-[#FF5E13] leading-none">
+        Delicious.<br /> Refreshing.<br /> Zero trade-offs.
+      </h2>
+      
+      <div>
+        <button class="bg-[#FF5E13] text-white font-black text-xs uppercase tracking-widest py-4 px-10 rounded-full shadow-xl hover:bg-orange-600 transition-colors transform active:scale-95 duration-200">
+          VIEW NUTRITION FACTS
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Register GSAP ScrollTrigger
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Simple interactive quantity counter
+      const minusBtn = document.getElementById("btn-minus");
+      const plusBtn = document.getElementById("btn-plus");
+      const qtyVal = document.getElementById("qty-val");
+      let count = 1;
+
+      minusBtn.addEventListener("click", () => {
+        if (count > 1) {
+          count--;
+          qtyVal.textContent = count;
+        }
+      });
+      plusBtn.addEventListener("click", () => {
+        count++;
+        qtyVal.textContent = count;
+      });
+
+      // Simple rotation hover effect on the main hero product can
+      const heroCan = document.getElementById("hero-can");
+      document.addEventListener("mousemove", (e) => {
+        const rect = heroCan.getBoundingClientRect();
+        const x = e.clientX - (rect.left + rect.width / 2);
+        const y = e.clientY - (rect.top + rect.height / 2);
+        
+        // Tilt slightly based on mouse hover position
+        gsap.to(heroCan, {
+          rotateY: x * 0.08,
+          rotateX: -y * 0.08,
+          duration: 0.5,
+          ease: "power2.out"
+        });
+      });
+
+      heroCan.addEventListener("mouseleave", () => {
+        gsap.to(heroCan, {
+          rotateY: 0,
+          rotateX: 0,
+          duration: 0.8,
+          ease: "elastic.out(1, 0.3)"
+        });
+      });
+
+      // SECTION 2: Dynamic Scroll Trigger animations on flying product can & fruits
+      gsap.fromTo("#flying-can", 
+        { rotate: -25, y: 100 }, 
+        { 
+          rotate: 15, 
+          y: -50,
+          scrollTrigger: {
+            trigger: "#section-paradise",
+            start: "top bottom", 
+            end: "bottom top",
+            scrub: 1
+          }
+        }
+      );
+
+      // Explosive outward fruit drift
+      gsap.fromTo("#fruit-left", 
+        { x: 0, y: 0, rotate: 0 }, 
+        { 
+          x: -120, 
+          y: 40, 
+          rotate: -45,
+          scrollTrigger: {
+            trigger: "#section-paradise",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1.5
+          }
+        }
+      );
+
+      gsap.fromTo("#fruit-right", 
+        { x: 0, y: 0, rotate: 0 }, 
+        { 
+          x: 120, 
+          y: -40, 
+          rotate: 45,
+          scrollTrigger: {
+            trigger: "#section-paradise",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1.5
+          }
+        }
+      );
+
+      // Section 3: Staggered Fade-in of Benefits
+      gsap.from("#benefits-grid > div", {
+        opacity: 0,
+        y: 40,
+        stagger: 0.2,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: "#benefits-grid",
+          start: "top 80%",
+        }
+      });
+    });
+  </script>
+</body>
+</html>
